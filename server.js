@@ -227,6 +227,246 @@ app.delete("/api/products/:id", async (req, res) => {
 });
 
 
+db.query(`
+  CREATE TABLE IF NOT EXISTS orders (
+    id SERIAL PRIMARY KEY,
+    customer_name VARCHAR(255) NOT NULL,
+    customer_email VARCHAR(255) NOT NULL,
+    customer_phone VARCHAR(50) NOT NULL,
+    delivery_address TEXT NOT NULL,
+    items JSONB NOT NULL,
+    total_amount NUMERIC(12, 2) NOT NULL,
+    payment_method VARCHAR(30) NOT NULL,
+    payment_status VARCHAR(30) DEFAULT 'pending',
+    order_status VARCHAR(30) DEFAULT 'pending',
+    paystack_reference VARCHAR(255) UNIQUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  )
+`)
+.then(() => console.log("DRIPZ orders table ready"))
+.catch(error => console.error("Orders table creation failed:", error));
+
+const crypto = require("crypto");
+
+// Create an order and calculate its total from Neon
+async function createOrder(req, res, paymentMethod) {
+  try {
+    const { name, email, phone, address, items } = req.body;
+
+    if (!name || !email || !phone || !address ||
+        !Array.isArray(items) || !items.length) {
+      return res.status(400).json({
+        success: false,
+        message: "Complete all checkout fields."
+      });
+    }
+
+    let total = 0;
+    const verifiedItems = [];
+
+    for (const item of items) {
+      const result = await db.query(
+        "SELECT * FROM products WHERE id=$1 AND available=true",
+        [item.id]
+      );
+
+      if (!result.rows.length) {
+        return res.status(400).json({
+          success: false,
+          message: "A product is unavailable."
+        });
+      }
+
+      const product = result.rows[0];
+      const quantity = Number(item.quantity);
+
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid product quantity."
+        });
+      }
+
+      total += Number(product.price) * quantity;
+
+      verifiedItems.push({
+        id: product.id,
+        name: product.name,
+        price: Number(product.price),
+        size: item.size,
+        color: item.color || "",
+        quantity
+      });
+    }
+
+    const reference = "DRIPZ-" + crypto.randomUUID();
+
+    const result = await db.query(
+      `INSERT INTO orders
+       (customer_name, customer_email, customer_phone,
+        delivery_address, items, total_amount,
+        payment_method, paystack_reference)
+       VALUES ($1,$2,$3,$4,$5::jsonb,$6,$7,$8)
+       RETURNING id`,
+      [
+        name,
+        email,
+        phone,
+        address,
+        JSON.stringify(verifiedItems),
+        total,
+        paymentMethod,
+        reference
+      ]
+    );
+
+    return { orderId: result.rows[0].id, total, reference, email };
+
+  } catch (error) {
+    console.error("Order creation error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Could not create order."
+    });
+  }
+}
+
+// PAY ON DELIVERY
+app.post("/api/orders/pay-on-delivery", async (req, res) => {
+  const order = await createOrder(req, res, "pay_on_delivery");
+  if (!order || res.headersSent) return;
+
+  res.json({
+    success: true,
+    message: "Order placed successfully.",
+    orderId: order.orderId
+  });
+});
+
+// INITIALIZE PAYSTACK
+app.post("/api/paystack/initialize", async (req, res) => {
+  const order = await createOrder(req, res, "paystack");
+  if (!order || res.headersSent) return;
+
+  try {
+    const response = await fetch(
+      "https://api.paystack.co/transaction/initialize",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          email: order.email,
+          amount: Math.round(order.total * 100),
+          reference: order.reference,
+          callback_url: "https://dripz.onrender.com/payment-callback.html"
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!data.status) {
+      throw new Error(data.message || "Paystack initialization failed");
+    }
+
+    res.json({
+      success: true,
+      authorization_url: data.data.authorization_url,
+      reference: order.reference
+    });
+
+  } catch (error) {
+    console.error("Paystack initialization error:", error);
+
+    await db.query(
+      "UPDATE orders SET payment_status='failed' WHERE id=$1",
+      [order.orderId]
+    );
+
+    res.status(500).json({
+      success: false,
+      message: "Could not initialize payment."
+    });
+  }
+});
+
+// VERIFY PAYSTACK PAYMENT
+app.post("/api/paystack/verify", async (req, res) => {
+  try {
+    const { reference } = req.body;
+
+    if (!reference) {
+      return res.status(400).json({
+        success: false,
+        message: "Payment reference is required."
+      });
+    }
+
+    const orderResult = await db.query(
+      "SELECT * FROM orders WHERE paystack_reference=$1",
+      [reference]
+    );
+
+    if (!orderResult.rows.length) {
+      return res.status(404).json({
+        success: false,
+        message: "Order not found."
+      });
+    }
+
+    const order = orderResult.rows[0];
+
+    if (order.payment_status === "success") {
+      return res.json({ success: true, message: "Payment already verified." });
+    }
+
+    const response = await fetch(
+      `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`
+        }
+      }
+    );
+
+    const data = await response.json();
+
+    if (
+      !data.status ||
+      data.data.status !== "success" ||
+      data.data.currency !== "NGN" ||
+      Number(data.data.amount) !== Math.round(Number(order.total_amount) * 100)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Payment could not be verified."
+      });
+    }
+
+    await db.query(
+      `UPDATE orders
+       SET payment_status='success', order_status='confirmed'
+       WHERE id=$1`,
+      [order.id]
+    );
+
+    res.json({
+      success: true,
+      message: "Payment verified successfully."
+    });
+
+  } catch (error) {
+    console.error("Payment verification error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Payment verification failed."
+    });
+  }
+});
+
 app.listen(process.env.PORT || 3000, () => {
   console.log(`DRIPZ server running on port ${process.env.PORT || 3000}`);
 });

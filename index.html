@@ -30,6 +30,7 @@
     <nav class="nav" id="nav">
       <a href="#home">Home</a>
       <a href="#shop">Shop</a>
+      <a href="mashup.html">Mashup</a>
       <a href="#shop" data-category-link="T-Shirts">Shirts</a>
       <a href="#shop" data-category-link="Jean">Jeans-Trousers</a>
       <a href="#shop" data-category-link="Short">Polo-Shirts</a>
@@ -57,8 +58,8 @@
           Bold essentials. Everyday confidence.
           This is your rotation.
         </p>
-        <a href="#shop" class="button button-lime">
-          SHOP THE DROP <span>↗</span>
+        <a href="mashup.html" class="button button-lime">
+          MASH-UP <span>↗</span>
         </a>
         <div class="hero-meta">
           <span>01 — EVERYDAY ESSENTIALS</span>
@@ -496,6 +497,54 @@
       <p class="cart-disclaimer">Demo storefront. No payment will be processed.</p>
     </div>
   </aside>
+
+
+  <!-- DRIPZ Checkout -->
+<div class="checkout-modal" id="checkoutModal">
+  <div class="checkout-content">
+    <button type="button" class="checkout-close" id="closeCheckout">×</button>
+
+    <p class="eyebrow">COMPLETE YOUR ORDER</p>
+    <h2>CHECKOUT<span>.</span></h2>
+
+    <form id="checkoutForm">
+      <label for="customerName">Full Name</label>
+      <input type="text" id="customerName" required>
+
+      <label for="customerEmail">Email Address</label>
+      <input type="email" id="customerEmail" required>
+
+      <label for="customerPhone">Phone Number</label>
+      <input type="tel" id="customerPhone" required>
+
+      <label for="deliveryAddress">Delivery Address</label>
+      <textarea id="deliveryAddress" rows="3" required></textarea>
+
+      <div class="checkout-total">
+        <span>Order Total</span>
+        <strong id="checkoutTotal">₦0</strong>
+      </div>
+
+      <p class="eyebrow">SELECT PAYMENT METHOD</p>
+
+      <label class="payment-option">
+        <input type="radio" name="paymentMethod" value="paystack" checked>
+        Pay Online with Paystack
+      </label>
+
+      <label class="payment-option">
+        <input type="radio" name="paymentMethod" value="pay_on_delivery">
+        Pay on Delivery
+      </label>
+
+      <button type="submit" class="button button-lime" id="placeOrderButton">
+        PLACE ORDER ↗
+      </button>
+
+      <p id="checkoutMessage"></p>
+    </form>
+  </div>
+</div>
 
   <!-- Product size selection -->
   <div class="modal-overlay" id="sizeModal">

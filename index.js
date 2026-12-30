@@ -350,14 +350,93 @@ cartItems.addEventListener("click", event => {
   renderCart();
 });
 
-// Demo checkout — no payment is processed
+// DRIPZ CHECKOUT
+const checkoutModal = document.getElementById("checkoutModal");
+const checkoutForm = document.getElementById("checkoutForm");
+const checkoutTotal = document.getElementById("checkoutTotal");
+const checkoutMessage = document.getElementById("checkoutMessage");
+const placeOrderButton = document.getElementById("placeOrderButton");
+
 document.getElementById("checkoutButton").addEventListener("click", () => {
   if (cart.length === 0) {
     showToast("Add an item to your bag first.");
     return;
   }
 
-  showToast("Checkout is not connected yet. Payment integration comes next.");
+  const total = cart.reduce((sum, item) => {
+    const product = products.find(p => String(p.id) === String(item.id));
+    return sum + (Number(product?.price || 0) * item.quantity);
+  }, 0);
+
+  checkoutTotal.textContent = `₦${total.toLocaleString()}`;
+  checkoutMessage.textContent = "";
+  checkoutModal.style.display = "flex";
+});
+
+document.getElementById("closeCheckout").addEventListener("click", () => {
+  checkoutModal.style.display = "none";
+});
+
+checkoutForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const paymentMethod = document.querySelector(
+    'input[name="paymentMethod"]:checked'
+  ).value;
+
+  const orderData = {
+    name: document.getElementById("customerName").value.trim(),
+    email: document.getElementById("customerEmail").value.trim(),
+    phone: document.getElementById("customerPhone").value.trim(),
+    address: document.getElementById("deliveryAddress").value.trim(),
+    items: cart.map(item => ({
+      id: item.id,
+      size: item.size,
+      color: item.color || "",
+      quantity: item.quantity
+    }))
+  };
+
+  placeOrderButton.disabled = true;
+  placeOrderButton.textContent = "PROCESSING...";
+  checkoutMessage.textContent = "";
+
+  try {
+    const endpoint = paymentMethod === "paystack"
+      ? "/api/paystack/initialize"
+      : "/api/orders/pay-on-delivery";
+
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(orderData)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Order failed. Please try again.");
+    }
+
+    if (paymentMethod === "paystack") {
+      window.location.href = data.authorization_url;
+      return;
+    }
+
+    cart = [];
+    saveCart();
+    renderCart();
+
+    checkoutModal.style.display = "none";
+    checkoutForm.reset();
+    showToast(`Order #${data.orderId} placed successfully!`);
+
+  } catch (error) {
+    checkoutMessage.textContent = error.message;
+  } finally {
+    placeOrderButton.disabled = false;
+    placeOrderButton.textContent = "PLACE ORDER ↗";
+  }
 });
 
 // Mobile navigation

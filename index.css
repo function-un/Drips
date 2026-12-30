@@ -1382,3 +1382,104 @@ img {
   color: #c8f169;
   transform: translateY(-3px);
 }
+
+/* DRIPZ CHECKOUT */
+.checkout-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.checkout-content {
+  background: #111;
+  color: #fff;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  position: relative;
+  border: 1px solid #333;
+}
+
+.checkout-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.checkout-content h2 {
+  font-size: 32px;
+  margin: 10px 0 25px;
+}
+
+.checkout-content h2 span {
+  color: #c6ff00;
+}
+
+.checkout-content form > label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 13px;
+}
+
+.checkout-content input:not([type="radio"]),
+.checkout-content textarea {
+  width: 100%;
+  padding: 13px;
+  background: #1d1d1d;
+  color: #fff;
+  border: 1px solid #444;
+  outline: none;
+  font: inherit;
+}
+
+.checkout-content input:focus,
+.checkout-content textarea:focus {
+  border-color: #c6ff00;
+}
+
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 25px 0;
+  padding: 15px 0;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+}
+
+.checkout-total strong {
+  color: #c6ff00;
+}
+
+.payment-option {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0 !important;
+  cursor: pointer;
+}
+
+.payment-option input {
+  accent-color: #c6ff00;
+}
+
+.checkout-content button[type="submit"] {
+  width: 100%;
+  margin-top: 20px;
+}
+
+#checkoutMessage {
+  font-size: 13px;
+  margin-top: 12px;
+}

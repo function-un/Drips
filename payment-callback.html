@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRIPZ - Payment Verification</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #090909;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    .payment-box {
+      padding: 35px;
+      max-width: 420px;
+    }
+
+    h1 span {
+      color: #c6ff00;
+    }
+
+    p {
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 13px 22px;
+      background: #c6ff00;
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-box">
+    <h1>DRIPZ<span>.</span></h1>
+    <h2 id="paymentTitle">Verifying payment...</h2>
+    <p id="paymentMessage">Please wait while we confirm your transaction.</p>
+    <a href="/" id="homeLink" style="display:none;">BACK TO STORE</a>
+  </div>
+
+  <script>
+    async function verifyPayment() {
+      const params = new URLSearchParams(window.location.search);
+      const reference = params.get("reference") || params.get("trxref");
+
+      const title = document.getElementById("paymentTitle");
+      const message = document.getElementById("paymentMessage");
+      const homeLink = document.getElementById("homeLink");
+
+      if (!reference) {
+        title.textContent = "Payment not confirmed";
+        message.textContent = "No payment reference was found.";
+        homeLink.style.display = "inline-block";
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/paystack/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ reference })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.message || "Payment verification failed.");
+        }
+
+        localStorage.removeItem("dripz-cart");
+
+        title.textContent = "Payment successful!";
+        message.textContent = "Your DRIPZ order has been confirmed.";
+      } catch (error) {
+        title.textContent = "Payment verification failed";
+        message.textContent = error.message;
+      }
+
+      homeLink.style.display = "inline-block";
+    }
+
+    verifyPayment();
+  </script>
+</body>
+</html>
