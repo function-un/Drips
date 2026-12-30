@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRIPZ Admin Dashboard</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <div class="logo">DRIPZ<span>.</span></div>
+    <p class="side-label">MENU</p>
+
+    <nav>
+      <button class="nav-link active" data-section="overview">▦ Overview</button>
+      <button class="nav-link" data-section="products">◇ Products</button>
+      <button class="nav-link" data-section="orders">▤ Orders</button>
+      <button class="nav-link" data-section="inventory">▥ Inventory</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span>DRIPZ STORE</span>
+      <small>Management panel</small>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DRIPZ STORE / ADMIN</p>
+        <h2 id="pageTitle">Overview</h2>
+      </div>
+      <div class="admin-profile">
+        <div class="avatar">A</div>
+        <div>
+          <strong>Administrator</strong>
+          <small>Store manager</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="page-section active" id="overview">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">STORE CONTROL CENTER</p>
+          <h1>Welcome back.</h1>
+          <p>Here's what's happening with your store.</p>
+        </div>
+        <button class="primary-btn" data-go="products">+ Manage Products</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Total Products</span>
+          <h2 id="totalProducts">—</h2>
+          <small>Products in your catalogue</small>
+        </div>
+        <div class="stat-card">
+          <span>Available Products</span>
+          <h2 id="availableProducts">—</h2>
+          <small>Currently available</small>
+        </div>
+        <div class="stat-card">
+          <span>Unavailable Products</span>
+          <h2 id="unavailableProducts">—</h2>
+          <small>Currently unavailable</small>
+        </div>
+        <div class="stat-card">
+          <span>Store Status</span>
+          <h2 class="live-status">● LIVE</h2>
+          <small>Your storefront is connected</small>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <div class="section-heading">
+          <div>
+            <h3>Quick actions</h3>
+            <p>Manage the important parts of your store.</p>
+          </div>
+        </div>
+
+        <div class="quick-actions">
+          <button data-go="products">＋ Add or manage products</button>
+          <button data-go="orders">▤ View orders</button>
+          <button data-go="inventory">▥ Check inventory</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="page-section" id="products">
+      <div class="section-heading">
+        <div>
+          <h1>Products</h1>
+          <p>Add, edit and manage your DRIPZ catalogue.</p>
+        </div>
+      </div>
+
+      <div class="product-layout">
+        <div class="content-card">
+          <h3>Product information</h3>
+          <form id="productForm">
+            <input type="hidden" id="productId">
+
+            <label>Product name</label>
+            <input id="name" type="text" placeholder="Enter product name" required>
+
+            <div class="form-row">
+              <div>
+                <label>Category</label>
+                <select id="category" required>
+                  <option value="">Select category</option>
+                  <option>T-Shirts</option>
+                  <option>Up&down</option>
+                  <option>Cargos</option>
+                  <option>Short</option>
+                  <option>Hoodies</option>
+                </select>
+              </div>
+              <div>
+                <label>Price (₦)</label>
+                <input id="price" type="number" min="0" placeholder="Price" required>
+              </div>
+            </div>
+
+            <label>Description</label>
+            <textarea id="description" placeholder="Product description"></textarea>
+
+            <label>Product tag</label>
+            <input id="tag" type="text" placeholder="e.g. New arrival">
+
+            <label>Product main image</label>
+<input id="image" type="file" accept="image/*">
+<div id="imagePreview"></div>
+
+<label>Available sizes (comma separated)</label>
+<input id="sizes" value="S, M, L, XL, XXL">
+
+<div class="color-manager">
+  <div class="section-heading">
+    <div>
+      <h3>Product colours</h3>
+      <p>Add different colours and their individual images.</p>
+    </div>
+  </div>
+
+  <div id="colorOptions"></div>
+
+  <button type="button" class="secondary-btn" id="addColorBtn">
+    + Add another colour
+  </button>
+</div>
+
+            <div class="form-buttons">
+              <button type="submit" class="primary-btn" id="submitBtn">Save Product</button>
+              <button type="button" class="secondary-btn" id="cancelBtn">Cancel</button>
+            </div>
+            <p id="message"></p>
+          </form>
+        </div>
+
+        <div class="content-card product-list-card">
+          <div class="section-heading">
+            <div>
+              <h3>Your catalogue</h3>
+              <p>Products currently saved in your database.</p>
+            </div>
+          </div>
+          <div id="productsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDERS -->
+    <section class="page-section" id="orders">
+      <div class="section-heading">
+        <div>
+          <h1>Orders</h1>
+          <p>Manage customer orders and fulfilment.</p>
+        </div>
+      </div>
+      <div class="content-card empty-state">
+        <h2>Order management</h2>
+        <p>Order tracking will be connected when we add the checkout and order API.</p>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="page-section" id="inventory">
+      <div class="section-heading">
+        <div>
+          <h1>Inventory</h1>
+          <p>Monitor product availability and stock.</p>
+        </div>
+      </div>
+      <div class="content-card empty-state">
+        <h2>Inventory management</h2>
+        <p>Stock quantities and low-stock alerts will be added in this section.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="admin.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

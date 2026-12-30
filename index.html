@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10110e">
+  <meta name="description" content="Discover men's streetwear at DRIPZ. Shop oversized tees, hoodies, cargos and everyday essentials.">
+  <title>DRIPZ — Own Your Drip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <script src="load-products.js" defer></script>
+
+</head>
+<body>
+
+  <div class="announcement">
+    YOUR STYLE. YOUR RULES. <span>WELCOME TO DRIPZ.</span>
+  </div>
+
+  <header class="header">
+    <a href="#" class="logo">DRIPZ<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav" id="nav">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#shop" data-category-link="T-Shirts">Shirts</a>
+      <a href="#shop" data-category-link="Jean">Jeans-Trousers</a>
+      <a href="#shop" data-category-link="Short">Polo-Shirts</a>
+      <a href="#shop" data-category-link="Hoodies">Hoodies</a>
+      <a href="#shop" data-category-link="Up&down">Up & Down</a>
+      <a href="#shop" data-category-link="Cargos">Cargos</a>
+      <a href="#shop" data-category-link="Armless">Armless</a>
+      <a href="#shop" data-category-link="Short">Short</a>
+      <a href="#shop" data-category-link="Jean">Jeans</a>
+      <a href="#shop" data-category-link="Updown">Up & Down</a>
+    </nav>
+
+    <button class="cart-trigger" id="openCart" aria-label="Open shopping cart">
+      BAG <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="status-dot"></span> MEN'S STREETWEAR / EST. 2026</p>
+        <h1>OWN YOUR<br> <span>DRIP.</span></h1>
+        <p class="hero-description">
+          Streetwear for those who set the tone.
+          Bold essentials. Everyday confidence.
+          This is your rotation.
+        </p>
+        <a href="#shop" class="button button-lime">
+          SHOP THE DROP <span>↗</span>
+        </a>
+        <div class="hero-meta">
+          <span>01 — EVERYDAY ESSENTIALS</span>
+          <span>MADE FOR YOUR ROTATION.</span>
+        </div>
+      </div>
+
+      
+<div class="hero-image hero-slider" id="heroSlider">
+
+  <div class="hero-slides" id="heroSlides">
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/white-tee-back.jpg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>01 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="15">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img
+        src="images/shirt/topr.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's hoodie streetwear"
+        loading="lazy"
+      >
+      <div class="slide-caption">
+        <span>02 / LAYER UP</span>
+        <h2>HOODIES THAT HIT.</h2>
+        <a href="#" data-slide-product="1">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img
+        src="images/short/cartonshortnika.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's denim jeans"
+        loading="lazy"
+      >
+      <div class="slide-caption">
+        <span>03 / DAILY ROTATION</span>
+        <h2>DENIM. DONE RIGHT.</h2>
+        <a href="#" data-slide-product="9">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <img
+        src="images/updown/bluequalityupdown.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's casual streetwear trousers"
+        loading="lazy"
+      >
+      <div class="slide-caption">
+        <span>04 / STREET ESSENTIALS</span>
+        <h2>MOVE DIFFERENT.</h2>
+        <a href="#" data-slide-product="3">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/brazily.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>05 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="10">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/greenmadestripeshirt.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>06 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="11">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+
+    <div class="hero-slide active">
+      <img
+        src="images/cargo/trackc.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>07 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="12">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/gatg.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>08 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="13">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/dlong.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>09 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="14">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/blueshotshrit.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>10 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="16">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/chillg.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>11 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="17">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/hoodie/blueragswet.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>12 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="18">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/shotshrit.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>13 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="19">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/updown/twob.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>14 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="20">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/updown/blueupanddownjeans.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>15 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="21">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/yello13.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>16 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="22">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/flowershirt.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>17 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="24">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/hoodie/bangouluoswet.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>18 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="25">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/misb.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>19 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="26">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/00w.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>20 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="27">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/grayrepresent.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>21 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="28">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/hoodie/stripeswet.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>22 / ESSENTIALS</span>
+        <h2>THE EVERYDAY TEE.</h2>
+        <a href="#" data-slide-product="29">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-slide active">
+      <img
+        src="images/shirt/07jean.jpeg?auto=format&fit=crop&w=1100&q=85"
+        alt="Men's streetwear T-shirt"
+      >
+      <div class="slide-caption">
+        <span>23 / ESSENTIALS</span>
+        <h2>JEAN SHIRT.</h2>
+        <a href="#" data-slide-product="30">SHOP NOW ↗</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-image-label">
+    <span>DRIPZ COLLECTION</span>
+    <strong id="slideNumber">01 / 23</strong>
+  </div>
+
+  <div class="slider-controls">
+    <button id="prevSlide" aria-label="Previous clothing image">←</button>
+    <div class="slider-dots" id="sliderDots">
+      <button class="slider-dot active" data-slide="0" aria-label="Slide 1"></button>
+      <button class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+      <button class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+      <button class="slider-dot" data-slide="3" aria-label="Slide 4"></button>
+      <button class="slider-dot" data-slide="4" aria-label="Slide 5"></button>
+      <button class="slider-dot" data-slide="5" aria-label="Slide 6"></button>
+      <button class="slider-dot" data-slide="6" aria-label="Slide 7"></button>
+      <button class="slider-dot" data-slide="7" aria-label="Slide 8"></button>
+      <button class="slider-dot" data-slide="8" aria-label="Slide 9"></button>
+      <button class="slider-dot" data-slide="9" aria-label="Slide 10"></button>
+      <button class="slider-dot" data-slide="10" aria-label="Slide 11"></button>
+      <button class="slider-dot" data-slide="11" aria-label="Slide 12"></button>
+      <button class="slider-dot" data-slide="12" aria-label="Slide 13"></button>
+      <button class="slider-dot" data-slide="13" aria-label="Slide 14"></button>
+      <button class="slider-dot" data-slide="14" aria-label="Slide 15"></button>
+      <button class="slider-dot" data-slide="15" aria-label="Slide 16"></button>
+      <button class="slider-dot" data-slide="16" aria-label="Slide 17"></button>
+      <button class="slider-dot" data-slide="17" aria-label="Slide 18"></button>
+      <button class="slider-dot" data-slide="18" aria-label="Slide 19"></button>
+      <button class="slider-dot" data-slide="19" aria-label="Slide 20"></button>
+      <button class="slider-dot" data-slide="20" aria-label="Slide 21"></button>
+      <button class="slider-dot" data-slide="21" aria-label="Slide 22"></button>
+      <button class="slider-dot" data-slide="22" aria-label="Slide 23"></button>
+
+      <!--
+      <button class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+      <button class="slider-dot" data-slide="3" aria-label="Slide 4"></button>
+      <button class="slider-dot" data-slide="1" aria-label="Slide 2"></button>
+      <button class="slider-dot" data-slide="2" aria-label="Slide 3"></button>
+      <button class="slider-dot" data-slide="3" aria-label="Slide 4"></button>
+      -->
+    </div>
+    <button id="nextSlide" aria-label="Next clothing image">→</button>
+  </div>
+
+  <div class="hero-sticker">FRESH<br>DRIP <span>↘</span></div>
+
+</div>
+
+    </section>
+
+    <div class="ticker" aria-label="DRIPZ streetwear">
+      <div class="ticker-track">
+        <span>STAY DIFFERENT ✳</span><span>OWN YOUR DRIP ✳</span>
+        <span>BUILT FOR THE STREETS ✳</span><span>STAY DIFFERENT ✳</span>
+        <span>OWN YOUR DRIP ✳</span><span>BUILT FOR THE STREETS ✳</span>
+      </div>
+    </div>
+
+    <section class="shop section" id="shop">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE DRIPZ COLLECTION</p>
+          <h2>FRESH <span>DROPS.</span></h2>
+        </div>
+        <p class="section-note">Find your fit.<br>Build your rotation.</p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="All">All pieces</button>
+        <button class="filter" data-category="T-Shirts">T-Shirts</button>
+        <button class="filter" data-category="Hoodies">Hoodies</button>
+        <button class="filter" data-category="Cargos">Cargos</button>
+        <button class="filter" data-category="Jeans">Jeans</button>
+        <button class="filter" data-category="Up&down">Up & Down</button>
+        <button class="filter" data-category="Short">Short</button>
+        <button class="filter" data-category="Armless">Armless</button>
+        <button class="filter" data-category="Jeans">Jeans</button>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Products are rendered by script.js -->
+      </div>
+
+      <p class="demo-note">Sample collection and prices — update these with your actual products before launch.</p>
+    </section>
+
+    <section class="statement">
+      <p class="eyebrow">NOT JUST CLOTHES.</p>
+      <h2>IT'S A <span>STATEMENT.</span></h2>
+      <p>Move your way. Wear your confidence. Make every fit count.</p>
+      <a href="#shop" class="button button-outline">FIND YOUR FIT ↗</a>
+    </section>
+
+    <section class="benefits">
+      <div class="benefit">
+        <span class="benefit-icon">01</span>
+        <div><h3>YOUR KIND OF STYLE</h3><p>Everyday streetwear essentials.</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon">02</span>
+        <div><h3>SECURE CHECKOUT</h3><p>Payment options coming soon.</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-icon">03</span>
+        <div><h3>MADE FOR YOUR ROTATION</h3><p>Find your next go-to fit.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a href="#home" class="logo">DRIPZ<span>.</span></a>
+    <p>YOUR STYLE. YOUR RULES.</p>
+    <span>© <span id="year"></span> DRIPZ. ALL RIGHTS RESERVED.</span>
+  </footer>
+
+  <!-- Cart overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <div><p class="eyebrow">YOUR ROTATION</p><h2>YOUR BAG<span>.</span></h2></div>
+      <button class="close-cart" id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">₦0</strong>
+      </div>
+      <p>Delivery fees are calculated separately.</p>
+      <button class="button button-lime checkout-button" id="checkoutButton">
+        CONTINUE TO CHECKOUT ↗
+      </button>
+      <p class="cart-disclaimer">Demo storefront. No payment will be processed.</p>
+    </div>
+  </aside>
+
+  <!-- Product size selection -->
+  <div class="modal-overlay" id="sizeModal">
+    <div class="size-modal" role="dialog" aria-modal="true" aria-labelledby="sizeTitle">
+      <button class="close-modal" id="closeSizeModal" aria-label="Close">✕</button>
+      <p class="eyebrow">FIND YOUR FIT</p>
+      <h2 id="sizeTitle">SELECT SIZE<span>.</span></h2>
+      <p id="selectedProductName"></p>
+      <div class="size-options" id="sizeOptions"></div>
+      <p class="size-error" id="sizeError">Please select a size first.</p>
+      <button class="button button-lime modal-add" id="confirmAdd">ADD TO BAG ↗</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="product-modal" id="productModal">
+  <div class="product-modal-content">
+    <button class="modal-close" id="closeProductModal">×</button>
+
+    <div class="product-gallery">
+      <img id="mainProductImage" src="" alt="Product image">
+
+      <div class="gallery-controls">
+        <button id="prevProductImage" aria-label="Previous image">❮</button>
+        <span id="imageCounter">1 / 3</span>
+        <button id="nextProductImage" aria-label="Next image">❯</button>
+      </div>
+
+      <div class="product-thumbnails" id="productThumbnails"></div>
+    </div>
+
+    <div class="product-info">
+      <h2 id="detailProductName"></h2>
+      <p id="detailProductPrice"></p>
+
+      <h4>Choose colour</h4>
+      <div id="productColors" class="product-colors"></div>
+      <p id="selectedColorLabel">Colour: Black</p>
+
+      <h4>Choose size</h4>
+      <div id="productSizes" class="product-sizes"></div>
+
+      <button id="addDetailToCart" class="add-detail-cart">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
